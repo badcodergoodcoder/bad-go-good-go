@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Плохой Go, хороший Go</title><style>
+*{box-sizing:border-box}body{margin:0;color:#132c47;font:16px/1.4 system-ui,sans-serif}main{margin:auto;max-width:1024px;padding:16px clamp(10px,3vw,32px);background:linear-gradient(115deg,#edfcff,#f5f5ff);border-radius:22px}button{cursor:pointer;font:600 14px system-ui;color:#075d76;background:white;border:1px solid #bfe1ec;border-radius:16px;padding:8px 14px}button[aria-pressed=true]{color:#fff;background:#006980}header,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}b{letter-spacing:-.03em}code,pre{font:clamp(13px,2.6vw,17px)/1.6 monospace}pre{margin:0}output{color:#00677a;font-weight:bold}button:hover{box-shadow:0 2px 8px #31547720}button:focus-visible{outline:3px solid #ee853a}
+@media(max-width:400px){button{font-size:13px;padding:8px}body{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+body{font:16px/1.4 Arial,sans-serif}main{padding:12px;border-radius:18px}button{font:600 14px Arial;border-radius:12px;min-height:36px;padding:7px 12px}footer{margin-top:10px}pre,code{font:15px/22px monospace}output{font:600 16px Arial}button:disabled{opacity:.48;cursor:default}
+@media(max-width:390px){pre,code{font-size:13px}button{padding:7px 9px}}
+</style><style>body{font-family:Arial}main{padding:14px;background:linear-gradient(120deg,#e8faf8,#edf2ff);border-radius:20px}nav,section{display:flex;align-items:center;justify-content:center;gap:8px}nav{margin-top:12px}button{background:#fff;color:#075065;padding:8px 12px;border-radius:12px;min-height:36px}button:hover{border-color:#037674}button:active{transform:scale(.97)}output{display:block;font:16px/22px monospace;white-space:pre;color:#79f4d6;background:#102541;border-radius:13px;padding:12px}label{display:block;margin-bottom:8px}div{text-align:center;border-radius:14px;flex:1;background:white;padding:10px 2px;font:14px/20px Arial}strong{display:block;font-size:19px;line-height:28px;color:#086270}b{color:#b04a16}.blink{animation:hit .4s}@keyframes hit{40%{transform:translateY(-4px);background:#c6ffe6}}@media(max-width:450px){main{padding:14px 6px}button,div{font-size:13px;padding-inline:6px}nav,section{gap:4px}strong{font-size:16px}code,output{font-size:13px}}</style><main><output></output><nav><button>gofmt main.go</button><button>gofmt -w main.go</button></nav><small>На диске исходный файл</small></main><style>output{height:90px}small{display:block;margin-top:8px;text-align:center;font:14px/20px Arial}output{font-size:clamp(11px,3.7vw,16px)}</style>
+<script>
+let [a,b]=document.querySelectorAll('button'),v=document.querySelector('output'),s=document.querySelector('small')
+const raw='func main(){fmt.Println(  4 )}',fmt='func main() {\n    fmt.Println(4)\n}'
+v.textContent=raw
+a.onclick=()=>{v.textContent=fmt;s.textContent='На диске всё по-прежнему';a.disabled=true}
+b.onclick=()=>{v.textContent=fmt;s.textContent='Файл на диске обновлён';a.disabled=true;b.disabled=true}
+</script>
