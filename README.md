@@ -14,3 +14,13 @@
 * [Дисплей](https://badcodergoodcoder.github.io/bad-go-good-go/display.html)
 * [Ошибка в имени](https://badcodergoodcoder.github.io/bad-go-good-go/debug.html)
 * [Сообщество](https://badcodergoodcoder.github.io/bad-go-good-go/social.html)
+* [Радио WFMU](https://badcodergoodcoder.github.io/bad-go-good-go/air.html)
+* [Часы Go Playground](https://badcodergoodcoder.github.io/bad-go-good-go/clock.html)
+* [Журнал Mark II](https://badcodergoodcoder.github.io/bad-go-good-go/logbook.html)
+* [Телетайп](https://badcodergoodcoder.github.io/bad-go-good-go/teletype.html)
+* [Восемь серверов](https://badcodergoodcoder.github.io/bad-go-good-go/eight.html)
+* [Дисплей в зале](https://badcodergoodcoder.github.io/bad-go-good-go/studio.html)
+* [Индекс Git](https://badcodergoodcoder.github.io/bad-go-good-go/reel.html)
+* [Поиск go.mod](https://badcodergoodcoder.github.io/bad-go-good-go/folders.html)
+
+[Страница журнала Harvard Mark II](https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg) · U.S. Navy · Public domain
