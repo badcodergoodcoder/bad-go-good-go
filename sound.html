@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Плохой Go, хороший Go</title><style>
+*{box-sizing:border-box}body{margin:0;color:#132c47;font:16px/1.4 system-ui,sans-serif}main{margin:auto;max-width:1024px;padding:16px clamp(10px,3vw,32px);background:linear-gradient(115deg,#edfcff,#f5f5ff);border-radius:22px}button{cursor:pointer;font:600 14px system-ui;color:#075d76;background:white;border:1px solid #bfe1ec;border-radius:16px;padding:8px 14px}button[aria-pressed=true]{color:#fff;background:#006980}header,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}b{letter-spacing:-.03em}code,pre{font:clamp(13px,2.6vw,17px)/1.6 monospace}pre{margin:0}output{color:#00677a;font-weight:bold}button:hover{box-shadow:0 2px 8px #31547720}button:focus-visible{outline:3px solid #ee853a}
+@media(max-width:400px){button{font-size:13px;padding:8px}body{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+main{background:radial-gradient(ellipse at right top,#104977,transparent 75%),#101d38;color:white}header b{font-size:clamp(18px,3.6vw,31px)}em{color:#68e9df;font-style:normal}small{color:#99dedf;font:12px monospace}section{display:grid;grid-template-columns:18px repeat(9,1fr);gap:4px;align-items:center;margin:12px 0}span{display:flex;align-items:center;justify-content:space-evenly;height:42px;background:#ffffff08;border-radius:6px}i{width:7%;border-radius:5px;background:#65e5dc;animation:beat 2s ease-in-out infinite alternate}span.off i{background:#ffbb89;animation:none}span.pick{background:#f38e5133;box-shadow:inset 0 0 0 1px #ffae66} @keyframes beat{to{transform:scaleY(.66)}}footer{justify-content:center}button{background:#203654;color:#ddfaff;border-color:#42607f}button[aria-pressed=true]{background:#8df1e5;color:#102744}</style>
+<main><header><b>Плохой Go, <em>хороший Go</em></b><small>09 с</small></header>
+<section aria-label="Слева тишина на четвёртой секунде. Справа на второй, третьей, четвёртой и последних трёх секундах."></section>
+<footer><button aria-pressed="false">Только слева</button><button aria-pressed="false">Общая пауза</button></footer></main>
+<script>
+const tracks=['111011111','100011000'],panel=document.querySelector('section')
+panel.innerHTML=tracks.map((s,r)=>(r?'П':'Л')+[...s].map((v,n)=>'<span class="'+(+v?'':'off')+'">'+Array.from({length:7},(_,j)=>'<i style="height:'+ (+v?8+((j+1)*(n+3)+r*7)%30:2)+'px;animation-delay:-'+(n+j)/6+'s"></i>').join('')+'</span>').join('')).join('')
+const buttons=document.querySelectorAll('button')
+buttons.forEach((btn,k)=>btn.onclick=()=>{let on=btn.getAttribute('aria-pressed')==='false';buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn&&on));panel.querySelectorAll('span').forEach((v,i)=>v.classList.toggle('pick',on&&tracks[1][i%9]==='0'&&tracks[0][i%9]===(k?'0':'1')))})
+</script>
