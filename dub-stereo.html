@@ -1,0 +1,20 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Дубль</title><link rel=stylesheet href=stage.css?v=9><style>
+main{height:174px;display:grid;align-content:center;justify-items:center;gap:13px;overflow:hidden;--mint:#77ffe1;--gold:#ffb67f;color:#e8efff;background:radial-gradient(ellipse at top right,#20556a,transparent 75%),#111d35;font:600 clamp(13px,3.4vw,18px) system-ui}
+main.light{background:linear-gradient(115deg,#ddfaf4,#eeefff);color:#123756;--gold:#aa4523;--mint:#007468}
+section{align-items:center;justify-content:center;gap:clamp(6px,2vw,24px)}
+b,output{color:var(--mint)}em{font-style:normal;color:var(--gold)}
+small{font-size:.86em}i{display:grid;place-items:center;min-width:2.5em;height:2.5em;border-radius:14px;background:#fff1;box-shadow:inset 0 0 0 1px #95aebe50;font-style:normal;transition:.32s}
+.light i{background:white}i.on{background:#77ffe1;color:#0c3752;transform:translateY(-4px);box-shadow:0 6px 18px #23b9ad40}
+code{font-size:1em;white-space:pre}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+section{width:95%;gap:8px}div{display:flex;gap:3px;align-items:center;height:42px;flex:1}span{flex:1;border-radius:5px;background:repeating-linear-gradient(90deg,#93d7ee 0 3px,transparent 3px 5px);opacity:.33}span.on{opacity:1;background:#6ce8d5}section+section span.on{background:#ffb67f}</style><main><section>Л<div></div></section><section>П<div></div></section><output></output></main><script src=stage.js?v=9></script><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],show=(s,v)=>$(s).textContent=v,light=(s,fn)=>all(s).forEach((e,i)=>e.classList.toggle('on',fn(i)))
+let last=-1
+film(13,t=>{
+const step=n=>Math.min(n-1,Math.floor(t*n))
+
+const a=[6,8,9,0,6,4,9,7,5],b=[4,0,0,0,3,4,0,0,0],k=step(9);if(k===last)return;last=k
+all('div').forEach((e,i)=>e.innerHTML=(i?b:a).map((v,j)=>'<span class="'+(j===k?'on':'')+'" style="height:'+(v*4+3)+'px"></span>').join(''))
+show('output',(k+1)+' с   ·   '+a[k]+'   '+b[k]+'   ·   '+(b[k]?'оба канала':a[k]?'провал справа':'пауза'))
+
+})</script></html>
