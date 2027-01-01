@@ -1,0 +1,67 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Студия «Дубль»</title>
+<style>
+*{box-sizing:border-box}body{margin:0}main{height:196px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse closest-side,#d6fcf7aa,transparent)}
+canvas{position:absolute;inset:0;width:100%;height:100%}svg{width:min(88%,330px);position:relative;filter:drop-shadow(0 9px 7px #12375924);animation:rise .86s cubic-bezier(.19,1,.22,1) both}
+.wheel{animation:turn 5.5s linear infinite}.right{animation-duration:4.2s}
+@keyframes turn{to{transform:rotate(-360deg)}}@keyframes rise{from{transform:translateY(9px) scale(.95);opacity:0}}
+@media(prefers-reduced-motion:reduce){svg,.wheel{animation:none}}
+</style>
+<main><canvas aria-hidden=true></canvas>
+<svg viewBox="0 0 360 192" role="img" aria-label="Студийный магнитофон с двумя вращающимися катушками">
+<defs>
+<linearGradient id="shell" x2=".3" y2="1"><stop stop-color="#ffffff"/><stop offset=".32" stop-color="#f3f6fb"/><stop offset=".8" stop-color="#cbd6df"/><stop offset="1" stop-color="#f5fafc"/></linearGradient>
+<linearGradient id="steel" x2="1" y2=".4"><stop stop-color="#96acb8"/><stop offset=".26" stop-color="#ffffff"/><stop offset=".6" stop-color="#bacbd6"/><stop offset="1" stop-color="#f7fcff"/></linearGradient>
+<radialGradient id="hub"><stop stop-color="#f7fcff"/><stop offset=".74" stop-color="#adbfcf"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#7b909c"/></radialGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#284359"/><stop offset="1" stop-color="#0b1c2f"/></linearGradient>
+<path id="hole" d="M-8 -19 Q-10 -22 -16 -38 Q-19 -47 -10 -48 Q0 -51 10 -48 Q19 -47 16 -38 L8 -19 Q0 -14 -8 -19" fill="#172639" stroke="#aebdce" stroke-width="1.5"/>
+<g id="spokes">
+<use href="#hole"/><use href="#hole" transform="rotate(60)"/><use href="#hole" transform="rotate(120)"/><use href="#hole" transform="rotate(180)"/><use href="#hole" transform="rotate(240)"/><use href="#hole" transform="rotate(300)"/>
+<circle r="53" fill="none" stroke="#6f899c" stroke-dasharray="1 5" opacity=".65"/>
+<path d="M-5 -56h10" stroke="#f57c47" stroke-width="4"/>
+</g>
+<g id="disc"><circle cy="3" r="60" fill="#314758"/><circle r="59" fill="url(#steel)" stroke="white"/><circle r="15" fill="#0c2031"/><circle r="11" fill="url(#hub)"/></g>
+</defs>
+<rect x="19" y="11" width="322" height="171" rx="24" fill="#8fa4b0"/>
+<rect x="19" y="8" width="322" height="170" rx="24" fill="url(#shell)" stroke="#ccd5dd"/>
+<rect x="27" y="15" width="306" height="121" rx="18" fill="url(#glass)"/>
+<path d="M48 89L82 128H278L312 89" stroke="#ffb477" stroke-width="2.5" fill="none"/>
+<g transform="translate(103 71)"><use href="#disc"/><use class="wheel" href="#spokes"/></g>
+<g transform="translate(257 71)"><use href="#disc"/><use class="wheel right" href="#spokes"/></g>
+<circle cx="180" cy="35" r="4" fill="#ff7553"/><rect x="154" y="109" width="52" height="23" rx="6" fill="#081523" stroke="#556c81"/>
+<text x="180" y="125" text-anchor="middle" font-size="13" fill="#9affdf" font-family="monospace" id="meter">00.0</text>
+<text x="47" y="163" font-size="15" letter-spacing="3" font-weight="800" fill="#23394c" font-family="Arial">ДУБЛЬ</text>
+<rect x="130" y="144" width="139" height="26" rx="6" fill="#14293d"/>
+<g id="levels"></g><circle cx="300" cy="156" r="14" fill="url(#hub)"/><path d="M300 150v-6" stroke="#263649" stroke-width="2"/>
+</svg></main>
+<script>
+const c=document.querySelector('canvas'),ctx=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)')
+const bars=Array.from({length:2},(_,i)=>Array.from({length:25},(_,j)=>{
+ const r=document.createElementNS('http://www.w3.org/2000/svg','rect')
+ Object.entries({x:138+j*5,y:150+i*8,width:3,height:6,rx:1,fill:j<18?'#60edc9':'#ffb977'}).forEach(([k,v])=>r.setAttribute(k,v));document.querySelector('#levels').append(r);return r
+}))
+let t=0,last=0,id,w,visible=false,gradient
+function render(){
+ ctx.clearRect(0,0,w,196)
+ ctx.strokeStyle=gradient
+ for(let i=0;i<22;i++){
+  ctx.beginPath();ctx.lineWidth=i%6?1:2
+  for(let x=0;x<=w;x+=3){
+   let u=x/w,y=98+Math.sin(Math.PI*u)*(Math.sin(x*.018-t*1.8+i*.12)*59+Math.cos(u*25+t+i*.09)*27)
+   ctx.lineTo(x,y)
+  }
+  ctx.stroke()
+ }
+ bars.forEach((row,i)=>row.forEach((r,j)=>r.style.opacity=j<15+4*Math.sin(4*t+i)+4*Math.sin(8*t+i*.4)?1:.13))
+ document.querySelector('#meter').textContent='0'+(t%9).toFixed(1)
+}
+function size(){
+ w=c.clientWidth;let d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=196*d;ctx.scale(d,d)
+ gradient=ctx.createLinearGradient(0,0,w,0)
+ for(const [n,v] of [[0,'#00bbcf00'],[.15,'#00bca878'],[.5,'#0093d9'],[.85,'#7078f569'],[1,'#a480f400']])gradient.addColorStop(n,v)
+ render()
+}
+function tick(now){if(now-last>30){t+=Math.min(64,now-last)/1000;last=now;render()}id=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(id);if(visible&&!still.matches&&!document.hidden)id=requestAnimationFrame(tick)}
+size();addEventListener('resize',size);still.onchange=sync;document.onvisibilitychange=sync;new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(c)
+</script></html>

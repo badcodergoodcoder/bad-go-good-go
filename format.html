@@ -1,11 +1,11 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Куда пишет gofmt</title><link rel=stylesheet href=film.css>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Куда пишет gofmt</title><link rel=stylesheet href=stage.css?v=9>
 <style>
 header{font:bold 15px monospace;text-align:center;margin-bottom:9px;height:20px}article{border-radius:10px;padding:10px;background:white;overflow:hidden}article+article{background:#112b40;color:#95f9db}pre{font:clamp(11px,1.7vw,16px)/1.5 monospace;min-height:4.5em;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:620px){section{display:block}article{display:flex;align-items:center;gap:8px;padding:4px 6px}article+article{margin-top:4px}pre{margin:0;font-size:12px}span{min-width:55px;font-size:11px}}
-</style><main><header></header><section><article><span>main.go</span><pre></pre></article><article><span>Терминал</span><pre></pre></article></section><input type=range min=0 max=1 step=.001 aria-label="До и после форматирования"></main>
-<script src=film.js></script><script>
+header{color:#203b54;letter-spacing:-.02em}article{box-shadow:0 4px 16px #182f5210;border-radius:14px}article span{font-weight:600}article+article{background:linear-gradient(120deg,#152238,#223c56)}article+article span{color:#c1cbd8}</style><main><header></header><section><article><span>main.go</span><pre></pre></article><article><span>Терминал</span><pre></pre></article></section></main>
+<script src=stage.js?v=9></script><script>
 const orig='func main(){fmt.Println(  4 )}',pretty='func main() {\n    fmt.Println(4)\n}',[file,term]=document.querySelectorAll('pre');
-film(10,t=>{
+film(12,t=>{
  document.querySelector('header').textContent=t<.54?'gofmt main.go':'gofmt -w main.go'
  file.textContent=t<.75?orig:pretty
  term.textContent=t<.54?pretty.slice(0,Math.max(0,Math.floor((t-.1)*180))):t<.75?'':'$'

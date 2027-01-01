@@ -1,4 +1,4 @@
-<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Куда попала четвёрка</title><link rel=stylesheet href=film.css>
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Куда попала четвёрка</title><link rel=stylesheet href=stage.css?v=9>
 <style>
 main{background:radial-gradient(ellipse at 50% 20%,#193b52,#0a1e32);color:#def3fc;padding:12px}
 header{text-align:center;height:26px;color:#8df5db}
@@ -7,23 +7,23 @@ svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
 article{position:absolute;transform:translate(-50%,-50%);background:#183850;border-radius:9px;box-shadow:0 3px 0 #071a2c;border:1px solid #406379;width:clamp(72px,23%,144px);text-align:center;padding:3px 0;font:13px monospace}
 b{display:block;color:#ffce87;font:bold 21px monospace}b.new{color:#86f5d7}
 i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 10px currentColor;background:currentColor;position:absolute;transform:translate(-50%,-50%)}
-input{accent-color:#86f5d7}
+
 @media(max-width:450px){article{font-size:11px}main{padding-inline:5px}}
-</style>
+main{background:radial-gradient(ellipse at 70% 100%,#164759,transparent 68%),linear-gradient(120deg,#0b1729,#162b46)}article{border-radius:13px;box-shadow:inset 0 1px 0 #ffffff18,0 4px 10px #05162558;background:linear-gradient(145deg,#385168,#1a3348);border:1px solid #86aac13d}i{box-shadow:0 0 4px white,0 0 16px 3px currentColor;z-index:0}article{z-index:1}</style>
 <main><header><code></code></header><section>
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#7093a9" stroke-width="2">
-<path vector-effect="non-scaling-stroke" d="M16 50 C38 50 42 19 84 19"/>
-<path vector-effect="non-scaling-stroke" d="M16 50 C34 50 30 81 50 81"/>
+<path vector-effect="non-scaling-stroke" d="M15 50 C38 50 42 19 84 19"/>
+<path vector-effect="non-scaling-stroke" d="M15 50 C34 50 30 81 50 81"/>
 <path vector-effect="non-scaling-stroke" d="M50 81 H84"/>
 </svg>
-<article style="left:16%;top:50%">main.go<b class=new>4</b></article>
+<article style="left:15%;top:50%">main.go<b class=new>4</b></article>
 <article style="left:84%;top:19%">Саша<b class=new>4</b></article>
 <article style="left:50%;top:81%">display<b>3</b></article>
 <article style="left:84%;top:81%">Илья<b>3</b></article><i></i></section>
-<input type=range min=0 max=1 step=.001 aria-label="Ход сборки"></main>
-<script src=film.js></script><script>
+</main>
+<script src=stage.js?v=9></script><script>
 const paths=[...document.querySelectorAll('path')],dot=document.querySelector('i'),nums=document.querySelectorAll('b');
-film(13,t=>{
+film(16,t=>{
  const stage=Math.min(3,Math.floor(t*4)),k=[0,2,1,2][stage],p=paths[k],pos=Math.min(1,(t*4-stage)*1.45),point=p.getPointAtLength(pos*p.getTotalLength()),ink=stage===1?'#ffca83':'#83f5d6';
  document.querySelector('code').textContent=['go run .','./display','go build -o display .','./display'][stage]
  paths.forEach(path=>path.style.stroke=path===p?ink:'#476379')

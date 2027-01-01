@@ -1,0 +1,5 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#182f47}
+main{max-width:1024px;margin:auto;padding:15px;background:radial-gradient(ellipse at 0% 10%,#ddf8f4,transparent 65%),linear-gradient(118deg,#f6f9fb,#eef3fc);border-radius:20px;box-shadow:inset 0 0 0 1px #21365906}
+code{font:600 15px ui-monospace,monospace}section{display:flex;gap:12px}article{flex:1;min-width:0}pre{margin:0}
+@media(max-width:550px){main{padding:10px}section{gap:6px}body,code{font-size:12px}}
