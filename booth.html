@@ -1,0 +1,19 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Два дисплея</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162b44;font:14px system-ui}main{max-width:1024px;margin:auto;background:linear-gradient(135deg,#e5f8f8,#eef0ff);border-radius:18px;padding:12px}header,section,nav{display:flex;gap:8px;align-items:center;justify-content:space-between}select{font:inherit;background:white;border:0;border-radius:8px;padding:4px}article{padding:8px;flex:1;text-align:center;border-radius:10px;color:#cdfdf3;background:#12293f}article+article{color:#ffd7a3}strong{display:block;font:700 26px monospace;padding:2px}section,nav{margin:9px 0}button{cursor:pointer;padding:9px 3px;flex:auto;background:#fff;border:1px solid #c7dfec;border-radius:9px;color:#005873;font:600 14px monospace}button:hover{background:#d0f7ee}output{line-height:18px;display:block}
+@media(max-width:570px){output{min-height:36px}main{padding:8px}nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}button:nth-child(2){grid-column:span 2;grid-row:2}strong{font-size:20px}body,button{font-size:12px}article{padding:6px 1px}select{max-width:46%}}
+</style>
+<main><header><code>main.go · Дубль 4</code><select aria-label="Система"><option>macOS / Linux</option><option>Windows</option></select></header>
+<section><article>Саша<strong>Дубль 4</strong></article><article>Илья<strong>Дубль 3</strong></article></section>
+<nav><button>go run .</button><button></button><button></button></nav>
+<output aria-live="polite">Как показать Илье четвёртый дубль?</output></main>
+<script>
+const [run,build,launch]=document.querySelectorAll('button'),os=document.querySelector('select'),[left,right]=document.querySelectorAll('strong'),note=document.querySelector('output');
+let version=3;
+function update(){let win=os.selectedIndex;build.innerText='go build -o display'+(win?'.exe':'')+' .';launch.innerText=win?'.\\display.exe':'./display'}
+os.onchange=update;update();
+function flash(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:.25,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:350})}
+run.onclick=()=>{flash(left);note.textContent='Саша запустила новый код. Готовый файл остался прежним.'}
+build.onclick=()=>{version=4;flash(build);note.textContent='Файл обновлён. Илья пока видит результат прошлого запуска.'}
+launch.onclick=()=>{flash(right);right.textContent='Дубль '+version;note.textContent=version===3?'Илья снова открыл старый файл. Как его обновить?':'Получилось! Илья запустил свежую сборку.'}
+</script></html>

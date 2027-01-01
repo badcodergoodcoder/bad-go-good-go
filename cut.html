@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Монтаж дубля</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9fafc;font:14px system-ui}main{background:linear-gradient(120deg,#10253d,#162e4f);border-radius:18px;padding:12px;margin:auto;max-width:1024px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:5px}button{cursor:pointer;font:inherit;color:inherit;border:0;border-radius:9px;padding:7px;background:#294461}button:focus-visible{outline:2px solid #ffc88c}#play{background:#83f3dc;color:#142c40;font-weight:bold}
+section{display:grid;grid-template-columns:16px repeat(9,1fr);gap:3px;margin:10px 0}aside{padding-top:12px;line-height:36px}section button{position:relative;padding:0;overflow:hidden;background:#213f5a;font-size:12px;transition:background .2s}svg{width:100%;height:36px;display:block;color:#6de3d7}svg+svg{color:#a8baff}section button[aria-pressed=true]{background:repeating-linear-gradient(120deg,#553440 0 5px,#613e49 5px 7px);color:#ffcbaa}button[aria-pressed=true] svg{opacity:.28}button[aria-pressed=true] span{display:none}button[aria-pressed=false] b{display:none}
+i{position:absolute;top:0;bottom:0;width:2px;background:white;box-shadow:0 0 8px white;display:none}
+output{font-size:14px;line-height:18px;color:#a3f3df}footer button{flex:none}@media(max-width:460px){main{padding:9px}body,output{font-size:12px}section{gap:2px}}
+</style>
+<main><header><button id=play>▶ Слушать</button><span id=time></span><button id=undo>Вернуть всё</button></header>
+<section id=track><aside>Л<br>П</aside></section><footer><output id=note aria-live=polite>Какие секунды лишние?</output><button id=test>Проверить</button></footer></main>
+<script>
+const levels=[[3102, 5369, 5223, 5374, 5255, 4969, 4541, 4808, 5170, 5482, 4605, 2006, 5122, 6774, 6830, 7114, 6993, 6416, 6412, 7790, 7360, 7395, 3651, 1048, 5756, 7545, 7273, 7238, 6932, 6818, 5398, 6362, 6873, 6497, 6304, 5721, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3497, 3447, 2602, 2892, 3305, 3855, 4907, 4680, 4980, 5069, 4503, 2171, 5257, 8106, 7893, 7519, 7339, 6794, 6033, 7363, 7179, 7016, 6916, 4544, 3725, 7752, 6833, 6712, 6564, 6670, 5852, 7521, 7490, 7202, 6793, 7106, 5807, 7008, 7130, 6979, 6586, 6660, 6568, 6300, 6351, 6122, 6151, 5872, 5985, 6068, 5986, 5906, 5695, 5617, 5433, 5197, 4532, 377, 0, 0], [3102, 5369, 5223, 5374, 5255, 4969, 4541, 4808, 5170, 5482, 4605, 1925, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3497, 3447, 2602, 2892, 3305, 3855, 4907, 4680, 4980, 5069, 4503, 2171, 5257, 8106, 7893, 7519, 7339, 6794, 6033, 7363, 7179, 7016, 6916, 4476, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]];
+const $=id=>document.getElementById(id), cuts=new Set([1,2,3,4,5]), bars=[];
+let ac, audio, player, generation=0;
+function stop(){generation++;if(player)player.stop();player=null;$('play').textContent='▶ Слушать';bars.forEach(b=>b.lastChild.style.display='none')}
+function draw(){stop();$('note').textContent='';$('time').textContent='Осталось '+(9-cuts.size)+' с';bars.forEach((b,j)=>b.setAttribute('aria-pressed',cuts.has(j)))}
+for(let j=0;j<9;j++){
+ const b=document.createElement('button');
+ b.setAttribute('aria-label','Вырезать секунду '+(j+1)+', '+(!levels[0][12*j]?'пауза':!levels[1][12*j]?'только слева':'стерео'));
+ b.innerHTML=(j+1)+levels.map(row=>'<svg viewBox="0 0 48 36" preserveAspectRatio="none">'+row.slice(j*12,j*12+12).map((v,k)=>{let h=Math.max(1,v/245);return '<rect x="'+(k*4+1)+'" y="'+(18-h/2)+'" width="2.7" height="'+h+'" rx="1" fill="currentColor"/>'}).join('')+'</svg>').join('')+'<span>✓</span><b>✕</b><i></i>';
+ b.onclick=()=>{cuts.has(j)?cuts.delete(j):cuts.add(j);draw()};bars.push(b);$('track').append(b)
+}
+draw();$('undo').onclick=()=>{cuts.clear();draw()};
+$('test').onclick=()=>{
+ const missing=[0,3,4,5].find(j=>cuts.has(j)),extra=[1,2,6,7,8].find(j=>!cuts.has(j));
+ $('note').textContent=cuts.has(3)?'Верните паузу на 4-й секунде.':missing!=null?'На '+(missing+1)+'-й звучали оба канала.':extra!=null?'На '+(extra+1)+'-й звук остался только слева.':'Верно! Слышно оба канала, пауза на месте.'
+};
+$('play').onclick=async()=>{
+ if(player||$('play').textContent==='Загрузка'){stop();return}
+ const keep=bars.map((_,i)=>i).filter(i=>!cuts.has(i));if(!keep.length){$('note').textContent='Вы вырезали всю запись.';return}
+ const id=++generation;$('play').textContent='Загрузка';
+ try{
+ ac??=new AudioContext();await ac.resume();audio??=await ac.decodeAudioData(await (await fetch('take.wav')).arrayBuffer());
+ if(id!==generation)return;
+ const rate=ac.sampleRate, mix=ac.createBuffer(2,keep.length*rate,rate);
+ for(let c=0;c<2;c++){const out=mix.getChannelData(c);keep.forEach((j,k)=>{
+ out.set(audio.getChannelData(c).subarray(j*rate,(j+1)*rate),k*rate);
+ for(let x=0;x<rate*.005;x++){let f=x/(rate*.005);if(keep[k-1]!==j-1)out[k*rate+x]*=f;if(keep[k+1]!==j+1)out[(k+1)*rate-1-x]*=f}
+ })}
+ player=ac.createBufferSource();player.buffer=mix;player.connect(ac.destination);player.onended=()=>{if(id===generation)stop()};
+ const start=ac.currentTime;player.start(start);$('play').textContent='■ Стоп';
+ function tick(){if(id!==generation)return;const t=ac.currentTime-start;bars.forEach((b,i)=>{let s=b.lastChild.style;s.display=i===keep[Math.floor(t)]?'block':'none';s.left=(t%1)*100+'%'});requestAnimationFrame(tick)}tick()
+ }catch{if(id===generation){stop();$('note').textContent='Звук недоступен. Сравните дорожки.'}}
+};
+</script></html>
