@@ -1,0 +1,10 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Один номер на два экрана</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#163451}main{height:174px;background:radial-gradient(ellipse at top,#d8f6f2,transparent 75%),#f3f7fc;border-radius:23px;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:space-between;padding:12px 0}label,div{position:relative;z-index:1}label{font:600 16px monospace;background:white;padding:9px 17px;border-radius:15px;box-shadow:0 4px 12px #153f5e12}input{width:3.25em;text-align:center;border:0;border-radius:6px;background:#d4f7ef;color:#006451;font:inherit;padding:3px}svg{position:absolute;top:44px;width:100%;height:64px}div{width:100%;display:flex;justify-content:space-around}article{display:flex;flex-direction:column;align-items:center;width:min(45%,220px);padding:7px 5px;border-radius:14px;color:#a9f6e3;background:linear-gradient(130deg,#133746,#102039);box-shadow:0 4px 9px #11375220}article+article{background:white;color:#263954}output{font:700 24px/32px monospace}
+</style>
+<main><label>var take int = <input aria-label="Номер дубля" value="5" maxlength="3" inputmode=numeric></label><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path d="M50 0V17Q50 32 45 32H30Q25 32 25 50V64M50 17Q50 32 55 32H70Q75 32 75 50V64" stroke="#7bc4bd" fill="none" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div><article>На экране<output>5</output></article><article>В отчёте<output>5</output></article></div></main>
+<script>
+const field=document.querySelector('input');field.onfocus=()=>field.select()
+field.oninput=()=>{field.value=field.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'');for(const o of document.querySelectorAll('output')){o.textContent=field.value||'…';if(!matchMedia('(prefers-reduced-motion:reduce)').matches)o.animate([{opacity:.25,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:380})}}
+field.onblur=()=>{if(!field.value){field.value='5';field.oninput()}}
+</script></html>
