@@ -1,0 +1,14 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Две минуты и семь секунд</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui}main{display:flex;align-items:center;justify-content:space-evenly;height:162px;background:linear-gradient(115deg,#fbf6ed,#f4f7ff);border-radius:23px;color:#162f4b}section{display:flex;gap:clamp(8px,3vw,32px)}article{display:grid;justify-items:center;gap:4px}svg{width:clamp(68px,14vw,104px);transform:rotate(-90deg)}circle{fill:none;stroke-width:8;stroke:#dce4ec}circle+circle{stroke:#098b7f}article:last-child circle+circle{stroke:#ee764a}b{font:600 15px monospace}output{font:bold clamp(20px,5vw,40px) monospace;letter-spacing:-.06em}@media(max-width:540px){main{flex-direction:column}}
+</style>
+<main><section></section><output></output></main>
+<script src=stage.js?v=9></script><script>
+const row=document.querySelector('section')
+row.innerHTML='<article><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="42" pathLength="60" stroke-dasharray="60"/></svg><b></b></article>'.repeat(3)
+film(8,t=>{
+const total=Math.round(127*Math.min(1,t*1.2))
+Array.from(row.children).forEach((a,i)=>{const n=Math.max(0,Math.min(60,total-i*60));a.querySelector('circle+circle').style.strokeDashoffset=60-n;a.lastChild.textContent=n+' с'})
+document.querySelector('output').textContent=Math.floor(total/60)+':'+String(total%60).padStart(2,'0')
+})
+</script></html>
