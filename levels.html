@@ -1,0 +1,10 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Одна тишина или две</title><link rel=stylesheet href=stage.css>
+<style>
+main{height:146px;background:radial-gradient(ellipse at 80% 120%,#16485c,#111b30);color:white;display:grid;align-content:center;gap:12px}
+section{align-items:center;justify-content:center}b,output{font:bold 16px monospace}b{width:52px;text-align:right}
+div{width:min(68%,540px);height:22px;border-radius:4px;background:repeating-linear-gradient(to right,#ffffff17 0 4%,transparent 4% 5%)}i{display:block;background:repeating-linear-gradient(to right,#73f3d6 0 4%,transparent 4% 5%);height:100%;clip-path:inset(0 var(--w) 0 0)}
+output{text-align:center;color:#ffd99b}
+</style><main><section><b></b><div><i></i></div></section><section><b></b><div><i></i></div></section><output></output></main>
+<script src=stage.js?v=9></script><script>
+film(9,t=>{let [a,b]=[[8,8],[8,0],[0,0],[0,5],[7,0]][Math.min(4,Math.floor(t*5))];document.querySelectorAll('b').forEach((v,i)=>{let x=i?b:a;v.textContent=(i?'П  ':'Л  ')+x;v.nextElementSibling.style.setProperty('--w',(100-x*10)+'%')});document.querySelector('output').textContent='left > 0 && right == 0   '+(a>0&&b===0)})
+</script></html>
