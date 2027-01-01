@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Плохой Git, хороший Git</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px 0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{display:grid;isolation:isolate;position:relative;overflow:hidden;height:208px;align-content:center;justify-content:start;grid-template-columns:auto auto;column-gap:clamp(22px,3.8vw,42px);row-gap:9px;color:#1c192e;text-decoration:none;padding:0 clamp(18px,4vw,46px);border-radius:30px;background:radial-gradient(ellipse 38% 140% at 9% 105%,#ffd4bf,transparent),radial-gradient(ellipse 30% 90% at 98% 15%,#e5dcffb0,transparent),linear-gradient(112deg,#fff1e7,#fff9f4 49%,#f6f5ff);box-shadow:inset 0 0 0 1px #5d29500a}
+a:focus-visible{outline:3px solid #6053ce;outline-offset:-3px}
+img{grid-row:1/5;align-self:center;width:clamp(116px,16vw,154px);border-radius:22%;transform:rotate(-5deg);box-shadow:0 3px 4px #24183018,0 13px 21px -7px #38224955;transition:transform .55s cubic-bezier(.19,1,.22,1)}
+small{color:#a73c14;letter-spacing:.085em;text-transform:uppercase;font-weight:700;font-size:11px}
+strong{font-size:clamp(23px,3.2vw,34px);line-height:1.05;letter-spacing:-.05em}
+span{font-size:15px;color:#514a62;line-height:1.36}
+b{display:flex;gap:11px;width:fit-content;margin-top:8px;align-items:center;background:#211e33;color:white;border-radius:100px;font-size:14px;padding:12px 19px;transition:background .3s}
+b svg{transition:transform .35s}
+a:hover img{transform:rotate(0) translateY(-3px)}
+a:hover b{background:#433760}a:hover b svg{transform:translate(2px,-2px)}
+.graph{position:absolute;z-index:-1;width:min(31%,314px);right:1%;top:50%;transform:translateY(-50%);overflow:visible}
+@media(max-width:890px){.graph{right:0;width:26%}span{max-width:360px}}
+@media(max-width:700px){.graph{display:none}a{column-gap:22px}span{max-width:310px}}
+@media(max-width:490px){
+a{grid-template-columns:auto 1fr;row-gap:6px;padding:0 18px;column-gap:17px;border-radius:23px}
+img{width:clamp(68px,21vw,92px);grid-row:1/3}
+strong{font-size:clamp(18px,5.65vw,24px);max-width:8em;align-self:start}
+small{font-size:10px;align-self:end}
+span,b{grid-column:1/3}span{font-size:14px;margin-top:5px;max-width:100%}b{margin-top:4px;padding:9px 15px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.spark{display:none}}
+</style>
+<a href="https://stepik.org/course/313844/promo" target="_blank" rel="noopener noreferrer">
+<img src="git-cover.png" alt="">
+<small>Бесплатный курс</small>
+<strong>Плохой Git, хороший Git</strong>
+<span>От первого коммита до запуска сайта пиццерии.</span>
+<b>Открыть курс <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3h9v9"/></svg></b>
+<svg class="graph" aria-hidden="true" viewBox="0 0 320 208" fill="none">
+<defs>
+<linearGradient id="rail" x2="0" y2="1"><stop stop-color="#ffd29a"/><stop offset=".42" stop-color="#ff844f"/><stop offset="1" stop-color="#e74715"/></linearGradient>
+<linearGradient id="branch"><stop stop-color="#ff9260"/><stop offset=".42" stop-color="#bcb0fa"/><stop offset=".75" stop-color="#7867db"/><stop offset="1" stop-color="#5547ba"/></linearGradient>
+<radialGradient id="sun" cx=".32" cy=".19" r=".87"><stop stop-color="#fff2c1"/><stop offset=".35" stop-color="#ff9b60"/><stop offset=".79" stop-color="#ff5418"/><stop offset="1" stop-color="#bc3417"/></radialGradient>
+<radialGradient id="moon" cx=".3" cy=".16" r=".88"><stop stop-color="#f4eaff"/><stop offset=".57" stop-color="#a292fa"/><stop offset="1" stop-color="#5240bd"/></radialGradient>
+<path id="fork" d="M34 146C92 146 81 58 149 58S213 146 272 146"/>
+<g id="node"><circle r="17" fill="url(#sun)"/><circle r="6" fill="#fff7ed"/></g>
+<filter id="shadow" x="-50%" y="-80%" width="200%" height="300%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#622132" flood-opacity=".18"/></filter>
+</defs>
+<g filter="url(#shadow)">
+<rect x="34" y="140" width="238" height="12" fill="url(#rail)"/>
+<use href="#fork" stroke="url(#branch)" stroke-width="12"/>
+<use href="#fork" stroke="#fff" stroke-opacity=".44" transform="translate(0,-3)" stroke-width="2"/>
+<circle class="spark" r="4" fill="white"><animateMotion dur="4.5s" repeatCount="indefinite" keyTimes="0;.75;1" keyPoints="0;1;1" calcMode="linear"><mpath href="#fork"/></animateMotion></circle>
+<use href="#node" x="34" y="146"/><use href="#node" x="149" y="146"/><use href="#node" x="272" y="146"/>
+<circle cx="149" cy="58" r="22" fill="url(#moon)"/><circle cx="149" cy="58" r="8" fill="#fff"/>
+</g></svg>
+</a></html>
