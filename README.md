@@ -16,6 +16,11 @@
 * [Сообщество](https://badcodergoodcoder.github.io/bad-go-good-go/social.html)
 
 * [Монтаж дубля](cut.html)
-* [Два дисплея](booth.html)
+* [Два дисплея](route.html)
 
 [Страница журнала Harvard Mark II](https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg) · U.S. Navy · Public domain
+
+* [Перенос строки](print.html)
+* [Счётчик](streak.html)
+* [Индекс Git](history.html)
+* [gofmt](format.html)

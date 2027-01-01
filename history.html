@@ -1,0 +1,23 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Что попадёт в коммит</title><link rel=stylesheet href=film.css>
+<style>
+header{height:29px;text-align:center}section{position:relative;padding:5px 0}article{text-align:center;color:#486078;font-weight:600}
+b{display:block;margin:10px auto 0;max-width:164px;padding:16px 0;border-radius:10px;background:#fff;box-shadow:0 4px 0 #cddce6;font:bold 18px monospace;color:#293c59}
+b[data-v="4"],#copy{background:#0a766f;color:white;box-shadow:0 4px 0 #085558}
+#copy{position:absolute;margin:0;z-index:1;text-align:center}input{margin-top:17px}
+@media(max-width:500px){b{font-size:13px}}
+</style>
+<main><header><code></code></header><section><article>main.go<b>Дубль 4</b></article><article>Индекс<b></b></article><article>Коммит<b></b></article><b id=copy>Дубль 4</b></section><input type=range aria-label="История правок" min=0 max=1 step=.001></main>
+<script src=film.js></script><script>
+const boxes=[...document.querySelectorAll('article b')],chip=document.querySelector('#copy')
+function draw(t){
+ document.querySelector('code').textContent=t<.1?'Правка в main.go':t<.4?'git add main.go':t<.65?'В файле снова 3':t<.93?'git commit -m "Дубль 4"':'В коммите 4, в файле 3';
+ const values=[t<.45?4:3,t<.32?3:4,t<.87?3:4];
+ boxes.forEach((b,k)=>{if(+b.dataset.v!==values[k]){b.dataset.v=values[k];b.textContent='Дубль '+values[k]}});
+ const i=t<.5?0:1,p=(t-(i?.68:.13))/.19;
+ chip.hidden=!(p>=0&&p<1);chip.style.display=chip.hidden?'none':'block';
+ if(!chip.hidden){
+ const a=boxes[i],b=boxes[i+1],s=Math.sin(Math.PI*p)
+ chip.style.cssText='width:'+a.offsetWidth+'px;top:'+(a.offsetTop-28*s)+'px;left:'+(a.offsetLeft+(b.offsetLeft-a.offsetLeft)*p*p*(3-2*p))+'px;transform:rotate('+(-5*s)+'deg);opacity:'+Math.min(1,s*5)
+ }}
+film(11,draw);addEventListener('resize',()=>draw(+document.querySelector('input').value))
+</script></html>

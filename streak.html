@@ -1,0 +1,23 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Что запомнит счётчик</title><link rel=stylesheet href=film.css>
+<style>
+section{gap:3px}article{text-align:center;opacity:.36}article.seen{opacity:1}article.current{background:white;border-radius:8px;box-shadow:0 1px 5px #00547026}
+svg{display:block;width:100%;height:56px}footer{display:flex;justify-content:space-around;margin-top:8px;font-weight:600;align-items:center}b{font:bold 23px monospace;color:#087665}b+b{color:#a35318}output{font-size:13px}input{margin-top:6px}
+@media(max-width:450px){output{font-size:11px}b{font-size:18px}}
+</style>
+<main><section></section><input type=range min=0 max=1 step=.001 aria-label="Секунда записи"><footer><span>Подряд <b>0</b></span><output></output><span>Рекорд <b style="color:#a35318">0</b></span></footer></main>
+<script src=film.js></script><script>
+const rows=[[3102, 5369, 5223, 5374, 5255, 4969, 4541, 4808, 5170, 5482, 4605, 2006, 5122, 6774, 6830, 7114, 6993, 6416, 6412, 7790, 7360, 7395, 3651, 1048, 5756, 7545, 7273, 7238, 6932, 6818, 5398, 6362, 6873, 6497, 6304, 5721, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3497, 3447, 2602, 2892, 3305, 3855, 4907, 4680, 4980, 5069, 4503, 2171, 5257, 8106, 7893, 7519, 7339, 6794, 6033, 7363, 7179, 7016, 6916, 4544, 3725, 7752, 6833, 6712, 6564, 6670, 5852, 7521, 7490, 7202, 6793, 7106, 5807, 7008, 7130, 6979, 6586, 6660, 6568, 6300, 6351, 6122, 6151, 5872, 5985, 6068, 5986, 5906, 5695, 5617, 5433, 5197, 4532, 377, 0, 0], [3102, 5369, 5223, 5374, 5255, 4969, 4541, 4808, 5170, 5482, 4605, 1925, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3497, 3447, 2602, 2892, 3305, 3855, 4907, 4680, 4980, 5069, 4503, 2171, 5257, 8106, 7893, 7519, 7339, 6794, 6033, 7363, 7179, 7016, 6916, 4476, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]];
+const cells=Array.from({length:9},(_,j)=>{
+ const a=document.createElement('article');
+ a.innerHTML=(j+1)+'<svg viewBox="0 0 48 56" preserveAspectRatio="none">'+rows.map((line,k)=>line.slice(12*j,12*j+12).map((v,i)=>'<path stroke-width="2.8" stroke="'+(v?k?'#6670bc':'#058d88':'#99b1bc')+'" d="M'+(i*4+2)+' '+(14+k*28-Math.max(.5,v/700))+'v'+Math.max(1,v/350)+'"/>').join('')).join('')+'</svg>';
+ document.querySelector('section').append(a);return a
+})
+const [now,best]=document.querySelectorAll('b');
+let prev=-1
+film(14,t=>{
+ const pos=Math.min(8,Math.floor(t*9));if(pos===prev)return;prev=pos
+ let count=0,max=0;
+ cells.forEach((a,i)=>{a.className=i===pos?'seen current':i<pos?'seen':'';if(i<=pos){count=rows[0][12*i]&&!rows[1][12*i]?count+1:0;max=Math.max(max,count)}})
+ now.textContent=count;best.textContent=max;document.querySelector('output').textContent=count?'Только слева':rows[0][12*pos]?'Стерео':'Пауза'
+})
+</script></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Где появится тройка?</title><link rel=stylesheet href=film.css>
+<style>
+article{border-radius:13px;overflow:hidden;background:#102339;color:#8bfbe3;position:relative}
+article+article{color:#ffca87}header{padding:10px 14px;background:#1a344c}
+code{display:block;line-height:24px;color:#b3c5d7}code.on{color:inherit}pre{font:600 23px/30px monospace;letter-spacing:.03em;background:radial-gradient(#ffffff12 .8px,transparent .9px) 0 0/5px 5px;padding:10px 14px;min-height:80px}i{display:inline-block;background:currentColor;width:3px;height:22px;vertical-align:middle}
+@media(max-width:550px){code{font-size:clamp(10px,3vw,14px)}pre{font-size:18px;padding-inline:7px}header{padding:7px}code span{display:block}code{line-height:16px}header{padding:4px}}
+</style>
+<main><section></section><input aria-label="Момент печати" type=range min=0 max=1 step=.001></main>
+<script src=film.js></script><script>
+for(const name of ['Print','Println'])document.querySelector('section').insertAdjacentHTML('beforeend','<article><header><code><span>fmt.</span>'+name+'("Дубль ")</code><code><span>fmt.</span>Println(3)</code></header><pre></pre></article>')
+const views=[...document.querySelectorAll('article')];
+film(7,t=>views.forEach((el,j)=>{
+ const [a,b]=el.querySelectorAll('code');a.classList.toggle('on',t<.58);b.classList.toggle('on',t>=.58);
+ el.lastChild.innerHTML='Дубль '.slice(0,Math.floor(t*23+1))+(j&&t>=.34?'\n':'')+(t>.68?'3':'')+(t<.76?'<i></i>':'')
+}))
+</script></html>
