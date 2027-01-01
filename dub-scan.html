@@ -7,15 +7,15 @@ small{font-size:.86em}i{display:grid;place-items:center;min-width:2.5em;height:2
 .light i{background:white}i.on{background:#77ffe1;color:#0c3752;transform:translateY(-4px);box-shadow:0 6px 18px #23b9ad40}
 code{font-size:1em;white-space:pre}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-i{width:4em}i.err{color:#ffb697;background:#ed775d25}</style><main><code>fmt.Scan(&amp;left, &amp;right)</code><section><i>8</i><i>?</i></section><output></output></main><script src=stage.js?v=9></script><script>
+i{width:4em}i.err{color:#ffb697;background:#ed775d25}</style><main><code>fmt.Scan(&amp;left, &amp;right)</code><section><i>7</i><i>тихо</i></section><output></output></main><script src=stage.js?v=9></script><script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],show=(s,v)=>$(s).textContent=v,light=(s,fn)=>all(s).forEach((e,i)=>e.classList.toggle('on',fn(i)))
 let last=-1
 film(12,t=>{
 const step=n=>Math.min(n-1,Math.floor(t*n))
 
 const k=step(6);if(last===k)return;last=k
-const n=[0,1,1,0,1,2][k];show('i:last-child',k<3?'?':'0')
+const n=[0,1,1,0,1,2][k];show('i:last-child',k<3?'тихо':'0')
 light('i',i=>i<n);$('i:last-child').classList.toggle('err',k===2)
-show('output',['Читаем 8 ?','left ← 8','n = 1  ·  ? не число','Читаем 8 0','left ← 8','n = 2  ·  right ← 0'][k])
+show('output',['Читаем 7 ?','left ← 7','n = 1  ·  «тихо» не число','Читаем 7 0','left ← 7','n = 2  ·  right ← 0'][k])
 
 })</script></html>
