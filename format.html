@@ -4,7 +4,7 @@ header{font:bold 15px monospace;text-align:center;margin-bottom:9px;height:20px}
 @media(max-width:620px){section{display:block}article{display:flex;align-items:center;gap:8px;padding:4px 6px}article+article{margin-top:4px}pre{margin:0;font-size:12px}span{min-width:55px;font-size:11px}}
 header{color:#203b54;letter-spacing:-.02em}article{box-shadow:0 4px 16px #182f5210;border-radius:14px}article span{font-weight:600}article+article{background:linear-gradient(120deg,#152238,#223c56)}article+article span{color:#c1cbd8}</style><main><header></header><section><article><span>main.go</span><pre></pre></article><article><span>Терминал</span><pre></pre></article></section></main>
 <script src=stage.js?v=9></script><script>
-const orig='func main(){fmt.Println(  4 )}',pretty='func main() {\n    fmt.Println(4)\n}',[file,term]=document.querySelectorAll('pre');
+const orig='func main(){fmt.Println(  4 )}',pretty='func main() { fmt.Println(4) }',[file,term]=document.querySelectorAll('pre');
 film(12,t=>{
  document.querySelector('header').textContent=t<.54?'gofmt main.go':'gofmt -w main.go'
  file.textContent=t<.75?orig:pretty

@@ -1,0 +1,13 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>След пробела</title><link rel=stylesheet href=stage.css>
+<style>
+main{height:154px;display:grid;place-content:center;gap:14px;background:linear-gradient(120deg,#eff8fd,#eeedff)}code{font:600 clamp(13px,2.8vw,21px) monospace;white-space:pre}mark{background:none;color:inherit;border-radius:4px}small{font:14px system-ui;text-align:center;color:#37435b}section{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px}b{font:600 12px system-ui;color:#505675}
+@media(max-width:360px){code{font-size:12px}}
+</style>
+<main><section><b>До</b><code>fmt.Println(<mark>  </mark>"Зал<mark>  </mark>2"<mark>  </mark>)</code>
+<b>После</b><code>fmt.Println("Зал<mark>  </mark>2")</code></section><small>gofmt -w main.go</small></main>
+<script src=stage.js?v=9></script><script>
+let old=-1;film(8,t=>{const n=t<.2?0:t<.55?1:2;if(n===old)return;old=n
+document.querySelectorAll('mark').forEach((el,i)=>{const inside=i===1||i===3,lit=inside?n===2:n===1
+el.textContent=lit?'··':'  ';el.style.background=lit?(inside?'#ffce93':'#7defd8'):'transparent'})
+document.querySelector('small').textContent=['gofmt -w main.go','Пробелы вокруг строки исчезли','Внутри кавычек остались оба'][n]})
+</script></html>

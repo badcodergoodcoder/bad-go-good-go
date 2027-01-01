@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Два запуска</title><link rel=stylesheet href=stage.css>
+<style>
+main{height:188px;padding:12px;display:grid;align-content:space-around;background:radial-gradient(ellipse at bottom left,#124959,#111c30 75%);color:#f7faff}
+header{text-align:center;font:600 16px monospace;color:#98ffe4}
+section{justify-content:space-evenly;gap:0}
+article{display:grid;gap:9px;justify-items:center;font:14px monospace}
+article div{width:55px;height:64px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(120deg,#fff,#c8ddff);color:#154579;box-shadow:inset 0 1px white,0 6px 12px #040f2990;clip-path:polygon(0 0,74% 0,100% 24%,100% 100%,0 100%);font:bold 20px monospace}
+article+article div{background:linear-gradient(120deg,#adffee,#46c9bf);color:#134d55}
+article:last-child div{background:linear-gradient(120deg,#ffe7b2,#ff935c);color:#70251b}
+article.future{opacity:.18}article{transition:opacity .3s}small{color:#c1d9eb;font:14px system-ui;text-align:center}
+@media(max-width:450px){article{font-size:12px}header{font-size:14px}small{font-size:12px}main{padding:6px}}
+</style>
+<main><header></header><section><article><div>4</div>main.go</article><article><div>▶</div>display</article><article><div>▶</div>rehearsal</article></section><small></small></main>
+<script src=stage.js?v=9></script><script>
+const files=[...document.querySelectorAll('article')];let last=-1
+film(13,t=>{
+const k=Math.min(4,Math.floor(t*5));if(k===last)return;last=k
+files[0].firstChild.textContent=k<2?'4':'5'
+files[1].classList.toggle('future',k<1);files[2].classList.toggle('future',k<3)
+document.querySelector('header').textContent=['fmt.Println("Дубль 4")','go build -o display .','fmt.Println("Дубль 5")','go build -o rehearsal .','./display'][k]
+document.querySelector('small').textContent=['Исходный файл','Сборка для сцены','Саша сохранила правку','Сборка для репетиции','Что увидит Илья?'][k]
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const n=[0,1,0,2,1][k],d=files[0].offsetLeft-files[n].offsetLeft
+files[n].firstChild.animate([{transform:'translate('+d+'px, 0) scale(.72)',opacity:.3},{transform:'translate('+d*.45+'px, -8px)'},{transform:'none',opacity:1}],{duration:730,easing:'ease-out'})
+}
+})
+</script></html>
