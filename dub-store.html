@@ -1,0 +1,20 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Дубль</title><link rel=stylesheet href=stage.css?v=9><style>
+main{height:174px;display:grid;align-content:center;justify-items:center;gap:13px;overflow:hidden;--mint:#77ffe1;--gold:#ffb67f;color:#e8efff;background:radial-gradient(ellipse at top right,#20556a,transparent 75%),#111d35;font:600 clamp(13px,3.4vw,18px) system-ui}
+main.light{background:linear-gradient(115deg,#ddfaf4,#eeefff);color:#123756;--gold:#aa4523;--mint:#007468}
+section{align-items:center;justify-content:center;gap:clamp(6px,2vw,24px)}
+b,output{color:var(--mint)}em{font-style:normal;color:var(--gold)}
+small{font-size:.86em}i{display:grid;place-items:center;min-width:2.5em;height:2.5em;border-radius:14px;background:#fff1;box-shadow:inset 0 0 0 1px #95aebe50;font-style:normal;transition:.32s}
+.light i{background:white}i.on{background:#77ffe1;color:#0c3752;transform:translateY(-4px);box-shadow:0 6px 18px #23b9ad40}
+code{font-size:1em;white-space:pre}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+i{font-size:1.22em}output{width:6ch}</style><main><code>take = <b>take</b> + 1</code><section><i>5</i><span>→</span><output></output></section><small></small></main><script src=stage.js?v=9></script><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],show=(s,v)=>$(s).textContent=v,light=(s,fn)=>all(s).forEach((e,i)=>e.classList.toggle('on',fn(i)))
+let last=-1
+film(9,t=>{
+const step=n=>Math.min(n-1,Math.floor(t*n))
+
+const k=step(4);if(k===last)return;last=k
+show('i',k<3?5:6);light('i',()=>k===3);show('output',['','5 + 1','6',''][k])
+show('small',['В take пока 5','Читаем старое значение','Справа уже 6','Записываем 6 в take'][k])
+
+})</script></html>
