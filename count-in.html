@@ -1,0 +1,6 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Отсчёт</title>
+<style>
+body{margin:0;font:16px monospace}main{height:154px;display:grid;align-content:center;justify-items:center;gap:18px;background:radial-gradient(ellipse at bottom,#184950,#121e34);border-radius:20px;color:white}section{display:flex;gap:clamp(8px,3vw,40px)}b{border:3px solid #4a6474;border-radius:50%;display:grid;place-items:center;width:clamp(39px,9vw,60px);height:clamp(39px,9vw,60px);color:#8497ad;font:600 24px system-ui;transition:background .25s,color .25s,box-shadow .25s}b.on{color:#123e45;background:#7dfadc;box-shadow:0 0 21px #58ffde70;border-color:#c0fff0}output{color:#ffc89f}@media(prefers-reduced-motion:reduce){b{transition:none}}
+</style><main><section><b>1</b><b>2</b><b>3</b><b>4</b></section><output></output></main><script src=stage.js?v=9></script><script>
+film(6,t=>{const beat=Math.min(5,1+Math.floor(t*5));document.querySelectorAll('b').forEach((b,i)=>b.className=i<beat?'on':'');document.querySelector('output').textContent=beat+' <= 4    '+(beat<=4)})
+</script></html>
