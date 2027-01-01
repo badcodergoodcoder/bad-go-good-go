@@ -1,0 +1,12 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Пробел внутри кавычек</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px monospace;color:#18304a}main{border-radius:15px;background:#eaf8fa;padding:12px;display:grid;justify-content:center;gap:8px}input{font:inherit;color:#066767;background:white;border:1px solid #68b5bb;padding:6px 0;text-align:center;width:8ch;border-radius:6px}output{white-space:pre;font:16px/26px monospace}b{display:inline-grid;place-items:center;min-width:1.35em;border-radius:4px;background:white;margin-right:2px}b.gap{background:#ffd6b7;color:#873b0b}b.auto{background:#a2ebdb;color:#005a4e}small{font:13px/18px system-ui} @media(max-width:380px){body,output{font-size:13px}main{padding-inline:5px}}
+</style><main><label>fmt.Println("<input aria-label="Текст внутри кавычек" value="Канал " maxlength="7" autocomplete="off" spellcheck=false>", 2)</label><output aria-live=polite></output><small></small></main>
+<script>
+const field=document.querySelector('input'),out=document.querySelector('output');
+function render(){
+out.replaceChildren();const s=field.value;
+[...s,' ','2'].forEach((c,i)=>{const b=document.createElement('b');b.textContent=c===' '?'·':c;if(c===' ')b.className=i===[...s].length?'auto':'gap';out.append(b)})
+document.querySelector('small').textContent=s==='Канал'?'Один пробел добавила Println.':s.endsWith(' ')?'Рыжий пробел внутри кавычек.':'Бирюзовый пробел добавила Println.'
+}field.oninput=render;render()
+</script></html>
