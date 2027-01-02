@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Фестиваль · spot</title>
+<link rel=stylesheet href="stage.css?v=9"><style>
+main{height:192px;display:grid;align-content:center;justify-items:center;gap:14px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 10% 100%,#13596a,transparent 67%),linear-gradient(115deg,#0f1a35,#162441);color:#f8faff;font:600 clamp(13px,3.2vw,18px)/1.25 system-ui;--hot:#ffbb8d;--accent:#73f6d6}
+main.paper{background:linear-gradient(110deg,#e2f9f5,#f1f4ff);color:#142c44;--accent:#04766c;--hot:#aa431a}
+section{align-items:center;justify-content:center;gap:clamp(4px,1.4vw,14px)}
+b,output{color:var(--accent)}em{color:var(--hot);font-style:normal}
+code{font-size:1em}small{font-size:.85em}
+i{display:grid;place-items:center;min-width:2.25em;height:2.25em;border-radius:.6em;font-style:normal;font-variant-numeric:tabular-nums;background:#ffffff17;box-shadow:inset 0 0 0 1px #7ba6be40;transition:.44s}
+.paper i{background:white}i.on{background:#62ebd5;color:#10354b;transform:translateY(-3px);box-shadow:0 4px 12px #32c7b941}i.fire{background:#ffb677;color:#47290e}
+main{background:radial-gradient(ellipse at 50% 0,#334366,#0c1931)}section{gap:0}i{width:3.9em;background:none;box-shadow:none;position:relative}i:before{content:"";position:absolute;bottom:0;left:-16%;width:132%;height:105px;background:linear-gradient(transparent,#85ffe959);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);opacity:0;transition:.4s}i.on:before{opacity:1}code{z-index:2}output{font-family:monospace;white-space:pre}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><main><code>for i, id := range ids</code><section><i>31</i><i>17</i><i>42</i><i>17</i></section><output></output></main>
+<script src=stage.js?v=9></script><script>
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],show=(q,s)=>$(q).textContent=s
+let prev=-1
+film(10,t=>{
+const step=n=>Math.min(n-1,Math.floor(t*n))
+let k=step(4);all('i').forEach((e,i)=>e.classList.toggle('on',k===i));show('output','i = '+k+'     id = '+[31,17,42,17][k])
+})
+</script></html>

@@ -1,0 +1,20 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Фестиваль · find17</title>
+<link rel=stylesheet href="stage.css?v=9"><style>
+main{height:192px;display:grid;align-content:center;justify-items:center;gap:14px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 10% 100%,#13596a,transparent 67%),linear-gradient(115deg,#0f1a35,#162441);color:#f8faff;font:600 clamp(13px,3.2vw,18px)/1.25 system-ui;--hot:#ffbb8d;--accent:#73f6d6}
+main.paper{background:linear-gradient(110deg,#e2f9f5,#f1f4ff);color:#142c44;--accent:#04766c;--hot:#aa431a}
+section{align-items:center;justify-content:center;gap:clamp(4px,1.4vw,14px)}
+b,output{color:var(--accent)}em{color:var(--hot);font-style:normal}
+code{font-size:1em}small{font-size:.85em}
+i{display:grid;place-items:center;min-width:2.25em;height:2.25em;border-radius:.6em;font-style:normal;font-variant-numeric:tabular-nums;background:#ffffff17;box-shadow:inset 0 0 0 1px #7ba6be40;transition:.44s}
+.paper i{background:white}i.on{background:#62ebd5;color:#10354b;transform:translateY(-3px);box-shadow:0 4px 12px #32c7b941}i.fire{background:#ffb677;color:#47290e}
+i{position:relative;width:3.1em}i:after{content:"";position:absolute;inset:-5px;border:2px solid #ffbb75;border-radius:15px;opacity:0;transition:.3s}i.look:after{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><main><code>id == 17</code><section><i>31</i><i>17</i><i>42</i><i>17</i></section><output></output></main>
+<script src=stage.js?v=9></script><script>
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],show=(q,s)=>$(q).textContent=s
+let prev=-1
+film(10,t=>{
+const step=n=>Math.min(n-1,Math.floor(t*n))
+let k=step(5);all('i').forEach((e,i)=>{e.classList.toggle('look',i===k);e.classList.toggle('on',i<=k&&e.textContent==='17')});show('output',['31 ≠ 17','Первый · индекс 1','42 ≠ 17','Ещё один · индекс 3','Всего два выхода'][k])
+})
+</script></html>
